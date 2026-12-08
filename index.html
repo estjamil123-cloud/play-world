@@ -1,100 +1,139 @@
 
-/* PLAY WORLD - Premium Futuristic Design */
+/* ===== PLAY WORLD PREMIUM 3D ===== */
 
 body {
   background:
-    radial-gradient(ellipse at top, #29205b 0%, #100d27 55%, #070817 100%);
-  color: #ffffff;
+    radial-gradient(ellipse at 50% 0%, #38216c 0%, #15102e 48%, #070817 100%);
+  color: #fff;
   font-family: Arial, sans-serif;
+  overflow-x: hidden;
 }
 
 header {
-  background: linear-gradient(135deg, #100b2c, #30206b, #090d24);
-  padding: 35px 15px;
-  border-bottom: 2px solid #9560ff;
-  box-shadow: 0 5px 30px #713cff66;
+  background: linear-gradient(135deg, #09091d, #24134d, #10152f);
+  border-bottom: 2px solid #9860ff;
+  box-shadow: 0 5px 35px #813cff55;
+  padding: 30px 15px;
 }
 
 .logo {
-  color: #c6a5ff;
+  color: #d0aaff;
   font-size: 32px;
-  text-shadow: 0 0 18px #9b5cff;
+  text-shadow: 0 0 10px #a65bff, 0 0 25px #773cff;
 }
 
 .wallet {
-  background: linear-gradient(145deg, #251b50, #11152f);
+  background: linear-gradient(145deg, #292052, #11152e);
+  border: 1px solid #9061ed;
   color: white;
-  border: 1px solid #7954d9;
   border-radius: 22px;
-  box-shadow: 0 10px 30px #0008;
+  box-shadow: 0 12px 35px #0008;
 }
 
-.balance, .price {
-  color: #c09aff;
+.balance {
+  color: #d0a5ff;
+  text-shadow: 0 0 12px #9b54ff;
 }
 
 nav {
-  background: #15112e;
-  border-top: 1px solid #49357b;
-  border-bottom: 1px solid #49357b;
+  background: #100e28;
+  border-top: 1px solid #6942b2;
+  border-bottom: 1px solid #6942b2;
 }
 
 nav a {
-  color: #d7c5ff;
+  color: #d7c3ff;
   font-weight: bold;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: #fff;
+  text-shadow: 0 0 12px #a56aff;
 }
 
 .hero {
   background:
-    radial-gradient(circle at top, #7951dc, transparent 70%),
-    linear-gradient(135deg, #17103d, #392078, #11152f);
-  border: 1px solid #a77aff;
+    radial-gradient(circle at top, #8150d8, transparent 75%),
+    linear-gradient(135deg, #211047, #402080, #11152e);
+  border: 1px solid #a879ff;
   border-radius: 25px;
-  box-shadow: 0 15px 40px #713cff55;
+  box-shadow: 0 15px 45px #793cff66;
   padding: 45px 20px;
+  position: relative;
+  overflow: hidden;
 }
 
-.game {
-  background: linear-gradient(145deg, #29204e, #11152c);
-  color: white;
-  border: 1px solid #6245a6;
-  border-radius: 20px;
-  box-shadow: 0 10px 25px #0007;
-  transition: transform .3s, box-shadow .3s;
-}
-
-.game:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 15px 35px #854bff66;
-}
-
-.emoji {
-  background: linear-gradient(135deg, #39236e, #171d43);
-  border: 1px solid #9364ff;
-}
-
-button {
-  background: linear-gradient(135deg, #a45bff, #5730c9);
-  box-shadow: 0 5px 18px #834cff66;
-  font-weight: bold;
-}
-
-button:hover {
-  filter: brightness(1.2);
-}
-
-footer {
-  background: #0c0a20;
-  border-top: 2px solid #8050df;
+.hero h1 {
+  text-shadow: 0 0 15px #d2aaff;
 }
 
 .section h2 {
-  color: #c6a5ff;
+  color: #d0aaff;
+  text-shadow: 0 0 12px #804bff;
 }
 
-@media (max-width: 480px) {
+.games {
+  perspective: 1000px;
+  gap: 16px;
+}
+
+.game {
+  background: linear-gradient(145deg, #302052, #11152d);
+  color: white;
+  border: 1px solid #7852bd;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px #0008;
+  transition: transform .35s, box-shadow .35s;
+}
+
+.game:hover {
+  transform: translateY(-8px) rotateX(3deg);
+  box-shadow: 0 18px 35px #884cff77;
+  border-color: #c49aff;
+}
+
+.emoji {
+  background: linear-gradient(135deg, #6334aa, #17234f);
+  border: 1px solid #a477ff;
+  box-shadow: inset 0 0 20px #a45aff55;
+  font-size: 55px;
+  padding: 25px;
+}
+
+.game h3 {
+  color: #f0e5ff;
+}
+
+.price {
+  color: #c9a2ff;
+}
+
+button {
+  background: linear-gradient(135deg, #a85cff, #5731c9);
+  color: white;
+  border: 1px solid #c09aff;
+  border-radius: 12px;
+  box-shadow: 0 5px 18px #874cff66;
+  font-weight: bold;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 25px #a56aff;
+}
+
+footer {
+  background: linear-gradient(135deg, #100b28, #28164d);
+  border-top: 2px solid #9360ed;
+  color: white;
+}
+
+@media(max-width:480px) {
   .games {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .logo {
@@ -103,5 +142,13 @@ footer {
 
   .hero h1 {
     font-size: 23px;
+  }
+
+  .game {
+    padding: 9px;
+  }
+
+  .emoji {
+    font-size: 43px;
   }
 }
