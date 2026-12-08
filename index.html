@@ -4,167 +4,299 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PLAY WORLD - Virtual Island</title>
+<meta name="theme-color" content="#08071c">
+<title>PLAY WORLD - Virtual Universe</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+
 body{
- background:#08071b;color:white;
- font-family:Tahoma,Arial,sans-serif;
- overflow-x:hidden
+  background:#050716;
+  color:white;
+  font-family:Tahoma,Arial,sans-serif;
+  overflow-x:hidden;
 }
+
+/* عالم 3D */
 #world{
- position:relative;
- width:100%;height:590px;
- overflow:hidden;
- background:linear-gradient(#f28b75,#29205b 65%,#07091f);
+  position:fixed;
+  inset:0;
+  z-index:0;
+  background:#11152d;
 }
+
 #world canvas{
- position:absolute;inset:0;width:100%;height:100%;
+  width:100%;
+  height:100%;
+  display:block;
 }
-.hud{
- position:absolute;top:20px;left:0;right:0;
- text-align:center;pointer-events:none;
- text-shadow:0 0 18px #a000ff;
- z-index:2
+
+#world::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(
+    to bottom,
+    #08071c44,
+    transparent 45%,
+    #050716aa
+  );
 }
-.logo{font-size:clamp(32px,7vw,55px);font-weight:900}
-.hud p{font-size:18px;margin-top:8px}
+
+/* واجهة الموقع */
+.site{
+  position:relative;
+  z-index:2;
+}
+
+header{
+  padding:28px 15px;
+  text-align:center;
+  background:linear-gradient(#08071ce8,transparent);
+}
+
+.logo{
+  font-size:clamp(34px,7vw,60px);
+  font-weight:900;
+  letter-spacing:2px;
+  text-shadow:
+    0 0 12px #c26aff,
+    0 0 35px #8a00ff,
+    0 0 70px #5700ff;
+}
+
+header p{
+  margin-top:10px;
+  color:#e3d7ff;
+  font-size:18px;
+}
+
 nav{
- display:flex;justify-content:center;gap:25px;
- flex-wrap:wrap;padding:17px;
- background:#09051edb;border-bottom:1px solid #8e42ff;
- position:relative;z-index:3
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:28px;
+  padding:18px;
+  background:#08071cb9;
+  border-block:1px solid #a34cff66;
+  backdrop-filter:blur(14px);
 }
-nav a{color:white;text-decoration:none}
-.container{width:min(1050px,94%);margin:auto}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  transition:.3s;
+}
+
+nav a:hover{
+  color:#d5a0ff;
+  text-shadow:0 0 15px #a000ff;
+}
+
+.container{
+  width:min(1050px,93%);
+  margin:auto;
+}
+
 .wallet,.hero{
- margin:35px auto;padding:28px 18px;
- text-align:center;border:1px solid #a35aff;
- border-radius:22px;
- background:linear-gradient(135deg,#29125ddc,#0a0926ed);
- box-shadow:0 0 30px #8a00ff44;
- backdrop-filter:blur(12px)
+  text-align:center;
+  margin:35px auto;
+  padding:35px 20px;
+  border-radius:24px;
+  border:1px solid #a65cff99;
+  background:linear-gradient(
+    135deg,#24124bcf,#08071de8
+  );
+  backdrop-filter:blur(15px);
+  box-shadow:
+    0 0 35px #8e00ff44,
+    inset 0 0 30px #ffffff0a;
 }
+
+.wallet h2{
+  font-size:28px;
+}
+
 .balance{
- direction:ltr;font-size:42px;font-weight:bold;
- color:#ddaaff;text-shadow:0 0 20px #a000ff;
- margin:20px
+  direction:ltr;
+  margin:22px;
+  font-size:clamp(35px,7vw,52px);
+  font-weight:bold;
+  color:#d6a3ff;
+  text-shadow:0 0 25px #9d00ff;
 }
+
 .btn{
- display:inline-block;padding:13px 25px;
- border-radius:12px;color:white;
- text-decoration:none;
- background:linear-gradient(135deg,#b000ff,#5100bd);
- box-shadow:0 0 20px #9900ff77;
- border:1px solid #dba7ff;
- cursor:pointer
+  display:inline-block;
+  padding:14px 27px;
+  border-radius:12px;
+  color:white;
+  text-decoration:none;
+  border:1px solid #d49bff;
+  background:linear-gradient(135deg,#a900ff,#5300c7);
+  box-shadow:0 0 22px #9d00ff77;
+  transition:.3s;
 }
-.hero h1{font-size:clamp(26px,5vw,42px);margin-bottom:20px}
-.hero p{line-height:2;font-size:18px;color:#e0d5ff}
-h2.title{
- text-align:center;margin:45px 0 25px;
- color:#d9a3ff;text-shadow:0 0 15px #9900ff
+
+.btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 0 35px #c000ff;
 }
+
+.hero h1{
+  font-size:clamp(27px,5vw,45px);
+  margin-bottom:20px;
+  text-shadow:0 0 20px #9d00ff;
+}
+
+.hero p{
+  font-size:19px;
+  line-height:2;
+  color:#e5dcff;
+  margin-bottom:25px;
+}
+
+.title{
+  text-align:center;
+  margin:55px 0 30px;
+  font-size:30px;
+  color:#d5a2ff;
+  text-shadow:0 0 20px #9200ff;
+}
+
 .games{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:20px;margin-bottom:50px
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:20px;
+  margin-bottom:50px;
 }
+
 .game{
- text-align:center;padding:28px 15px;
- border:1px solid #8c4bff;
- border-radius:20px;
- background:linear-gradient(145deg,#24134d,#0b0923);
- transition:.3s
+  text-align:center;
+  padding:28px 15px;
+  background:linear-gradient(145deg,#24144de8,#09071fea);
+  border:1px solid #9b4cff88;
+  border-radius:20px;
+  backdrop-filter:blur(12px);
+  transition:.3s;
 }
-.game:hover{transform:translateY(-8px);box-shadow:0 0 25px #9700ff}
-.game .icon{font-size:55px;margin-bottom:15px}
-.game h3{margin-bottom:18px}
-footer{text-align:center;padding:25px;background:#07051b;color:#aaa}
+
+.game:hover{
+  transform:translateY(-8px);
+  box-shadow:0 0 30px #a000ff77;
+}
+
+.game .icon{
+  font-size:55px;
+  margin-bottom:15px;
+}
+
+.game h3{
+  margin-bottom:18px;
+}
+
+footer{
+  padding:30px;
+  text-align:center;
+  background:#070617eF;
+  border-top:1px solid #8741ff66;
+  color:#bba8d8;
+}
+
 @media(max-width:600px){
- #world{height:490px}
- nav{gap:17px}
- .balance{font-size:35px}
+  nav{gap:18px;font-size:14px}
+  .wallet,.hero{padding:27px 13px}
+  .hero p{font-size:17px}
 }
 </style>
 </head>
 
 <body>
 
-<section id="world">
- <div class="hud">
+<div id="world"></div>
+
+<div class="site">
+
+<header>
   <div class="logo">PLAY WORLD 🎮</div>
-  <p>اكتشف جزيرة الألعاب الافتراضية</p>
- </div>
-</section>
+  <p>اكتشف عالمك الافتراضي</p>
+</header>
 
 <nav>
- <a href="#home">الرئيسية</a>
- <a href="#games">الألعاب</a>
- <a href="#wallet">محفظتي</a>
- <a href="#account">حسابي</a>
+  <a href="#home">الرئيسية</a>
+  <a href="#games">الألعاب</a>
+  <a href="#wallet">محفظتي</a>
+  <a href="#account">حسابي</a>
 </nav>
 
 <main class="container">
 
 <section class="wallet" id="wallet">
- <h2>💎 محفظتي</h2>
- <div class="balance">DT 0.000</div>
- <a href="#account" class="btn">شحن المحفظة</a>
+  <h2>💎 محفظتي</h2>
+  <div class="balance">DT 0.000</div>
+  <a class="btn" href="#account">شحن المحفظة</a>
 </section>
 
 <section class="hero" id="home">
- <h1>مرحباً بك في PLAY WORLD</h1>
- <p>
-  عالم افتراضي جديد ينتظرك!
-  <br>
-  اكتشف الجزيرة، ادخل بوابات الألعاب، وعش المغامرة.
- </p>
- <a href="#games" class="btn">🚀 ابدأ المغامرة</a>
+  <h1>مرحباً بك في PLAY WORLD</h1>
+  <p>
+    جزيرتك الافتراضية تنتظرك!
+    <br>
+    اكتشف عوالم جديدة، ادخل بوابات الألعاب،
+    وعش مغامرات بلا حدود.
+  </p>
+  <a href="#games" class="btn">🚀 ابدأ المغامرة</a>
 </section>
 
-<h2 class="title" id="games">🌍 استكشف عوالم الألعاب</h2>
+<h2 class="title" id="games">🌍 اكتشف عوالم الألعاب</h2>
 
 <section class="games">
- <article class="game" id="game1">
-  <div class="icon">🚀</div>
-  <h3>عالم المغامرات</h3>
-  <a href="#game1" class="btn">دخول العالم</a>
- </article>
 
- <article class="game" id="game2">
-  <div class="icon">🏎️</div>
-  <h3>عالم السباقات</h3>
-  <a href="#game2" class="btn">دخول العالم</a>
- </article>
+  <div class="game">
+    <div class="icon">🚀</div>
+    <h3>عالم المغامرات</h3>
+    <a href="#games" class="btn">دخول العالم</a>
+  </div>
 
- <article class="game" id="game3">
-  <div class="icon">⚔️</div>
-  <h3>عالم التحديات</h3>
-  <a href="#game3" class="btn">دخول العالم</a>
- </article>
+  <div class="game">
+    <div class="icon">🏎️</div>
+    <h3>عالم السباقات</h3>
+    <a href="#games" class="btn">دخول العالم</a>
+  </div>
 
- <article class="game" id="game4">
-  <div class="icon">🏆</div>
-  <h3>عالم المنافسة</h3>
-  <a href="#game4" class="btn">دخول العالم</a>
- </article>
+  <div class="game">
+    <div class="icon">⚔️</div>
+    <h3>عالم التحديات</h3>
+    <a href="#games" class="btn">دخول العالم</a>
+  </div>
+
+  <div class="game">
+    <div class="icon">🏆</div>
+    <h3>عالم المنافسة</h3>
+    <a href="#games" class="btn">دخول العالم</a>
+  </div>
+
 </section>
 
 <section class="hero" id="account">
- <h2>👤 حساب اللاعب</h2>
- <p>مرحباً بك في عالم PLAY WORLD</p>
+  <h2>👤 حساب اللاعب</h2>
+  <p>مرحباً بك في مجتمع PLAY WORLD</p>
 </section>
 
 </main>
 
-<footer>© 2026 PLAY WORLD</footer>
+<footer>
+  © 2026 PLAY WORLD - جميع الحقوق محفوظة
+</footer>
+
+</div>
 
 <script type="importmap">
 {
- "imports":{
-  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
- }
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
 }
 </script>
 
@@ -174,296 +306,565 @@ import * as THREE from 'three';
 const root=document.getElementById('world');
 
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x342653);
-scene.fog=new THREE.FogExp2(0x48345e,0.012);
+scene.background=new THREE.Color(0x8799bb);
+scene.fog=new THREE.FogExp2(0x9aa6c5,0.006);
 
 const camera=new THREE.PerspectiveCamera(
- 55,root.clientWidth/root.clientHeight,0.1,200
+  48,innerWidth/innerHeight,0.1,180
 );
-camera.position.set(0,13,27);
-camera.lookAt(0,1,-2);
+
+camera.position.set(0,15,36);
+camera.lookAt(0,1,-4);
 
 const renderer=new THREE.WebGLRenderer({
- antialias:true,alpha:true
+  antialias:true,
+  alpha:false
 });
+
+renderer.setSize(innerWidth,innerHeight);
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
-renderer.setSize(root.clientWidth,root.clientHeight);
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.2;
+renderer.toneMappingExposure=1.25;
+
 root.appendChild(renderer.domElement);
 
-// الإضاءة
-scene.add(new THREE.HemisphereLight(0xffd6bd,0x17234b,2));
+// الإضاءة الطبيعية
 
-const sun=new THREE.DirectionalLight(0xffc38b,3);
-sun.position.set(-12,20,12);
-scene.add(sun);
+scene.add(new THREE.HemisphereLight(
+  0xc9dfff,0x273044,2.2
+));
 
-const neon=new THREE.PointLight(0x8d24ff,100,35);
-neon.position.set(0,5,-5);
-scene.add(neon);
+const sunlight=new THREE.DirectionalLight(
+  0xffd3a0,3.5
+);
+sunlight.position.set(-15,25,15);
+scene.add(sunlight);
+
+const purpleLight=new THREE.PointLight(
+  0x8e35ff,120,45
+);
+purpleLight.position.set(0,6,-5);
+scene.add(purpleLight);
+
+const blueLight=new THREE.PointLight(
+  0x159bff,90,40
+);
+blueLight.position.set(10,5,-8);
+scene.add(blueLight);
 
 // المحيط
+
 const ocean=new THREE.Mesh(
- new THREE.PlaneGeometry(200,200),
- new THREE.MeshStandardMaterial({
-  color:0x101e55,metalness:0.7,roughness:0.3,
-  emissive:0x081d55,emissiveIntensity:0.5
- })
+  new THREE.PlaneGeometry(250,250,50,50),
+  new THREE.MeshStandardMaterial({
+    color:0x174e8c,
+    metalness:.65,
+    roughness:.24,
+    emissive:0x061e42,
+    emissiveIntensity:.5
+  })
 );
+
 ocean.rotation.x=-Math.PI/2;
 ocean.position.y=-8;
 scene.add(ocean);
 
-// ارتفاعات الجزيرة
-function terrain(x,z){
- return 1.2+
-  1.7*Math.exp(-((x+3)**2+(z+2)**2)/30)+
-  1.4*Math.exp(-((x-4)**2+(z+3)**2)/25)+
-  0.5*Math.sin(x*0.8)*Math.cos(z*0.7);
+// إنشاء تضاريس الجزيرة
+
+function heightAt(x,z){
+  const hills=
+    2.2*Math.exp(-((x+5)**2+(z+3)**2)/24)+
+    2.7*Math.exp(-((x-4)**2+(z+4)**2)/20)+
+    1.5*Math.exp(-((x)**2+(z-4)**2)/15);
+
+  const noise=
+    .35*Math.sin(x*.9)*Math.cos(z*.8)+
+    .18*Math.sin(x*2+z);
+
+  const edge=Math.max(
+    0,1-Math.pow(
+      Math.sqrt((x/13)**2+(z/10)**2),4
+    )
+  );
+
+  return -1.5+edge*(3.5+hills+noise);
 }
 
-// سطح الجزيرة
-const ground=new THREE.PlaneGeometry(20,15,90,70);
-const pos=ground.attributes.position;
+const terrainGeometry=new THREE.BufferGeometry();
+const vertices=[];
+const indices=[];
+const colors=[];
 
-for(let i=0;i<pos.count;i++){
- const x=pos.getX(i);
- const z=-pos.getY(i);
- pos.setZ(i,terrain(x,z)-1.2);
-}
-ground.computeVertexNormals();
+const width=25;
+const depth=20;
+const segments=100;
 
-const grass=new THREE.Mesh(
- ground,
- new THREE.MeshStandardMaterial({
-  color:0x398b48,roughness:0.95,
-  flatShading:true,side:THREE.DoubleSide
- })
-);
-grass.rotation.x=-Math.PI/2;
-grass.position.z=-2;
-scene.add(grass);
+for(let iz=0;iz<=segments;iz++){
+  for(let ix=0;ix<=segments;ix++){
 
-// صخور أسفل الجزيرة
-const rock=new THREE.Mesh(
- new THREE.ConeGeometry(11,9,10,5),
- new THREE.MeshStandardMaterial({
-  color:0x343044,roughness:1,
-  flatShading:true
- })
-);
-rock.rotation.x=Math.PI;
-rock.position.set(0,-3,-2);
-scene.add(rock);
+    const x=(ix/segments-.5)*width;
+    const z=(iz/segments-.5)*depth;
+    const y=heightAt(x,z);
 
-// طبقة صخرية ثانية
-const lowerRock=new THREE.Mesh(
- new THREE.ConeGeometry(7,7,9,4),
- new THREE.MeshStandardMaterial({
-  color:0x19182e,flatShading:true
- })
-);
-lowerRock.rotation.x=Math.PI;
-lowerRock.position.set(0,-6,-2);
-scene.add(lowerRock);
+    vertices.push(x,y,z);
 
-// الشلالات المضيئة
-for(let i=0;i<9;i++){
- const x=(Math.random()-.5)*15;
- const z=-2+(Math.random()-.5)*10;
+    const edge=Math.max(
+      0,Math.min(1,1-Math.sqrt(
+        (x/13)**2+(z/10)**2
+      ))
+    );
 
- const waterfall=new THREE.Mesh(
-  new THREE.CylinderGeometry(0.08,0.4,5,8),
-  new THREE.MeshBasicMaterial({
-   color:i%2?0x20dfff:0x8d64ff,
-   transparent:true,opacity:0.65
-  })
- );
- waterfall.position.set(x,-5.3,z);
- scene.add(waterfall);
+    const color=new THREE.Color();
+
+    color.setRGB(
+      .12+edge*.10,
+      .23+edge*.36,
+      .13+edge*.06
+    );
+
+    colors.push(color.r,color.g,color.b);
+  }
 }
 
-// المنصات وبوابات الألعاب
-const portals=[];
-const locations=[
- [-6,-2,0xff46e8],
- [0,-5,0x25dfff],
- [6,-2,0xffad36],
- [-3,3,0x7d68ff],
- [3,3,0x35ffbd]
-];
+for(let iz=0;iz<segments;iz++){
+  for(let ix=0;ix<segments;ix++){
 
-locations.forEach(([x,z,color],i)=>{
- const y=terrain(x,z-2)+0.15;
+    const a=iz*(segments+1)+ix;
+    const b=a+1;
+    const c=a+segments+1;
+    const d=c+1;
 
- const platform=new THREE.Mesh(
-  new THREE.CylinderGeometry(1.45,1.7,0.3,48),
+    indices.push(a,c,b,b,c,d);
+  }
+}
+
+terrainGeometry.setAttribute(
+  'position',
+  new THREE.Float32BufferAttribute(vertices,3)
+);
+
+terrainGeometry.setAttribute(
+  'color',
+  new THREE.Float32BufferAttribute(colors,3)
+);
+
+terrainGeometry.setIndex(indices);
+terrainGeometry.computeVertexNormals();
+
+const terrain=new THREE.Mesh(
+  terrainGeometry,
   new THREE.MeshStandardMaterial({
-   color:0x21154a,metalness:0.8,roughness:0.2,
-   emissive:color,emissiveIntensity:0.35
+    vertexColors:true,
+    roughness:.92,
+    metalness:.02,
+    side:THREE.DoubleSide
   })
- );
- platform.position.set(x,y,z);
- scene.add(platform);
+);
 
- const ring=new THREE.Mesh(
-  new THREE.TorusGeometry(1.3,0.07,12,64),
-  new THREE.MeshBasicMaterial({color})
- );
- ring.rotation.x=Math.PI/2;
- ring.position.set(x,y+0.2,z);
- scene.add(ring);
+terrain.position.z=-3;
+scene.add(terrain);
 
- const inner=new THREE.Mesh(
-  new THREE.TorusGeometry(0.75,0.035,10,48),
-  new THREE.MeshBasicMaterial({color:0xffffff})
- );
- inner.rotation.x=Math.PI/2;
- inner.position.set(x,y+0.22,z);
- scene.add(inner);
+// الصخور أسفل الجزيرة
 
- portals.push({platform,ring,inner,baseY:y});
-});
+const cliff=new THREE.Mesh(
+  new THREE.ConeGeometry(12,12,16,5),
+  new THREE.MeshStandardMaterial({
+    color:0x464451,
+    roughness:.95,
+    flatShading:true
+  })
+);
+
+cliff.rotation.x=Math.PI;
+cliff.position.set(0,-5,-3);
+scene.add(cliff);
+
+// الشلالات
+
+const waterfalls=[];
+
+for(let i=0;i<8;i++){
+
+  const x=(Math.random()-.5)*17;
+  const z=-3+(Math.random()-.5)*12;
+
+  const water=new THREE.Mesh(
+    new THREE.CylinderGeometry(
+      .12,.55,6,12,1,true
+    ),
+    new THREE.MeshBasicMaterial({
+      color:0x65dfff,
+      transparent:true,
+      opacity:.5,
+      side:THREE.DoubleSide
+    })
+  );
+
+  water.position.set(x,-5,z);
+  scene.add(water);
+  waterfalls.push(water);
+}
 
 // الأشجار
-for(let i=0;i<45;i++){
- const x=(Math.random()-.5)*17;
- const z=-2+(Math.random()-.5)*11;
- const y=terrain(x,z-2);
 
- const trunk=new THREE.Mesh(
-  new THREE.CylinderGeometry(.08,.15,.8,6),
-  new THREE.MeshStandardMaterial({color:0x54301d})
- );
- trunk.position.set(x,y+.35,z);
- scene.add(trunk);
+const treeTrunk=new THREE.CylinderGeometry(
+  .09,.16,.85,7
+);
 
- const leaves=new THREE.Mesh(
-  new THREE.ConeGeometry(.65,1.7,7),
-  new THREE.MeshStandardMaterial({color:0x17613b})
- );
- leaves.position.set(x,y+1.4,z);
- scene.add(leaves);
-}
+const treeLeaves=new THREE.ConeGeometry(
+  .7,1.9,8
+);
 
-// الجزر الصغيرة
-for(let i=0;i<7;i++){
- const island=new THREE.Group();
-
- const top=new THREE.Mesh(
-  new THREE.CylinderGeometry(1.1,.7,.4,8),
-  new THREE.MeshStandardMaterial({color:0x397947})
- );
- island.add(top);
-
- const bottom=new THREE.Mesh(
-  new THREE.ConeGeometry(.8,2,7),
-  new THREE.MeshStandardMaterial({color:0x373247})
- );
- bottom.rotation.x=Math.PI;
- bottom.position.y=-1;
- island.add(bottom);
-
- island.position.set(
-  (Math.random()-.5)*32,
-  4+Math.random()*9,
-  -12-Math.random()*18
- );
- scene.add(island);
- island.userData.baseY=island.position.y;
- island.userData.phase=Math.random()*6;
- floatingIslands.push(island);
-}
-
-// السحب
-const floatingIslands=[];
-
-const cloudMaterial=new THREE.MeshStandardMaterial({
- color:0xe1c5ec,transparent:true,opacity:.24
+const trunkMaterial=new THREE.MeshStandardMaterial({
+  color:0x69412a,roughness:1
 });
 
-for(let i=0;i<30;i++){
- const cloud=new THREE.Mesh(
-  new THREE.SphereGeometry(1,10,8),
-  cloudMaterial
- );
- cloud.scale.set(
-  2+Math.random()*3,
-  .5+Math.random(),
-  1.5+Math.random()*2
- );
- cloud.position.set(
-  (Math.random()-.5)*65,
-  -1+Math.random()*7,
-  -10-Math.random()*35
- );
- scene.add(cloud);
+const leafMaterial=new THREE.MeshStandardMaterial({
+  color:0x246d38,roughness:1
+});
+
+const trees=new THREE.Group();
+
+for(let i=0;i<220;i++){
+
+  const x=(Math.random()-.5)*21;
+  const z=(Math.random()-.5)*16;
+
+  if(Math.sqrt((x/12)**2+(z/9)**2)>.88)
+    continue;
+
+  // نترك الوسط للمدينة والمنصات
+  if(Math.abs(x)<5 && Math.abs(z)<5)
+    continue;
+
+  const y=heightAt(x,z-3);
+
+  const trunk=new THREE.Mesh(
+    treeTrunk,trunkMaterial
+  );
+
+  trunk.position.set(x,y+.35,z-3);
+  trees.add(trunk);
+
+  const leaves=new THREE.Mesh(
+    treeLeaves,leafMaterial
+  );
+
+  leaves.position.set(x,y+1.5,z-3);
+  trees.add(leaves);
 }
 
-// النجوم
-const starPositions=[];
-for(let i=0;i<1000;i++){
- starPositions.push(
-  (Math.random()-.5)*100,
-  Math.random()*45,
-  -Math.random()*70
- );
+scene.add(trees);
+
+// المدينة المستقبلية
+
+const city=new THREE.Group();
+
+const buildings=[];
+
+for(let i=0;i<22;i++){
+
+  const x=(Math.random()-.5)*10;
+  const z=(Math.random()-.5)*7;
+
+  const h=1.2+Math.random()*3.5;
+  const w=.45+Math.random()*.6;
+
+  const building=new THREE.Mesh(
+    new THREE.BoxGeometry(w,h,w),
+    new THREE.MeshStandardMaterial({
+      color:0x273354,
+      metalness:.8,
+      roughness:.25,
+      emissive:0x101e53,
+      emissiveIntensity:.8
+    })
+  );
+
+  building.position.set(
+    x,heightAt(x,z-3)+h/2,z-3
+  );
+
+  city.add(building);
+  buildings.push(building);
+
+  const light=new THREE.Mesh(
+    new THREE.BoxGeometry(w*.8,.06,w*.8),
+    new THREE.MeshBasicMaterial({
+      color:i%2?0x19dfff:0xd32bff
+    })
+  );
+
+  light.position.set(
+    building.position.x,
+    building.position.y+h/2,
+    building.position.z
+  );
+
+  city.add(light);
 }
-const starGeometry=new THREE.BufferGeometry();
-starGeometry.setAttribute(
- 'position',
- new THREE.Float32BufferAttribute(starPositions,3)
+
+scene.add(city);
+
+// منصات الألعاب وبواباتها
+
+const portals=[];
+
+const portalPositions=[
+  [-7,-3,0xff38df],
+  [7,-3,0x19dfff],
+  [-4,3,0xffad42],
+  [4,3,0x8d54ff],
+  [0,-6,0x38ffc4]
+];
+
+portalPositions.forEach(([x,z,color],i)=>{
+
+  const y=heightAt(x,z-3)+.5;
+
+  const platform=new THREE.Mesh(
+    new THREE.CylinderGeometry(1.5,1.8,.35,48),
+    new THREE.MeshStandardMaterial({
+      color:0x242449,
+      metalness:.8,
+      roughness:.2,
+      emissive:color,
+      emissiveIntensity:.4
+    })
+  );
+
+  platform.position.set(x,y,z);
+  scene.add(platform);
+
+  const ring=new THREE.Mesh(
+    new THREE.TorusGeometry(1.25,.07,16,80),
+    new THREE.MeshBasicMaterial({color})
+  );
+
+  ring.rotation.x=Math.PI/2;
+  ring.position.set(x,y+.4,z);
+  scene.add(ring);
+
+  const innerRing=new THREE.Mesh(
+    new THREE.TorusGeometry(.78,.035,12,64),
+    new THREE.MeshBasicMaterial({color:0xffffff})
+  );
+
+  innerRing.rotation.x=Math.PI/2;
+  innerRing.position.set(x,y+.43,z);
+  scene.add(innerRing);
+
+  const beam=new THREE.Mesh(
+    new THREE.CylinderGeometry(.04,.4,3,24,1,true),
+    new THREE.MeshBasicMaterial({
+      color,
+      transparent:true,
+      opacity:.2,
+      side:THREE.DoubleSide
+    })
+  );
+
+  beam.position.set(x,y+1.8,z);
+  scene.add(beam);
+
+  portals.push({
+    platform,ring,innerRing,beam,y
+  });
+});
+
+// الجزر العائمة
+
+const islands=[];
+
+for(let i=0;i<8;i++){
+
+  const island=new THREE.Group();
+
+  const top=new THREE.Mesh(
+    new THREE.CylinderGeometry(1.2,.8,.5,9),
+    new THREE.MeshStandardMaterial({
+      color:0x387c43
+    })
+  );
+
+  island.add(top);
+
+  const bottom=new THREE.Mesh(
+    new THREE.ConeGeometry(.9,2.5,9),
+    new THREE.MeshStandardMaterial({
+      color:0x45424f,
+      flatShading:true
+    })
+  );
+
+  bottom.rotation.x=Math.PI;
+  bottom.position.y=-1.4;
+  island.add(bottom);
+
+  island.position.set(
+    (Math.random()-.5)*38,
+    5+Math.random()*9,
+    -10-Math.random()*25
+  );
+
+  island.userData.baseY=island.position.y;
+  island.userData.phase=Math.random()*6;
+
+  scene.add(island);
+  islands.push(island);
+}
+
+// سحب افتراضية
+
+const clouds=[];
+
+const cloudMaterial=new THREE.MeshStandardMaterial({
+  color:0xe0d9ef,
+  transparent:true,
+  opacity:.35,
+  roughness:1
+});
+
+for(let i=0;i<35;i++){
+
+  const cloud=new THREE.Mesh(
+    new THREE.SphereGeometry(1,12,9),
+    cloudMaterial
+  );
+
+  cloud.scale.set(
+    2+Math.random()*3,
+    .5+Math.random(),
+    1.5+Math.random()*2
+  );
+
+  cloud.position.set(
+    (Math.random()-.5)*60,
+    -2+Math.random()*7,
+    -12-Math.random()*30
+  );
+
+  scene.add(cloud);
+  clouds.push(cloud);
+}
+
+// الشمس
+
+const sun=new THREE.Mesh(
+  new THREE.SphereGeometry(2,32,32),
+  new THREE.MeshBasicMaterial({
+    color:0xffd08c
+  })
 );
+
+sun.position.set(-15,18,-45);
+scene.add(sun);
+
+// نجوم السماء
+
+const starVertices=[];
+
+for(let i=0;i<1000;i++){
+
+  starVertices.push(
+    (Math.random()-.5)*120,
+    Math.random()*50,
+    -Math.random()*90
+  );
+}
+
+const starGeo=new THREE.BufferGeometry();
+
+starGeo.setAttribute(
+  'position',
+  new THREE.Float32BufferAttribute(starVertices,3)
+);
+
 scene.add(new THREE.Points(
- starGeometry,
- new THREE.PointsMaterial({
-  color:0xffffff,size:.12,transparent:true,opacity:.7
- })
+  starGeo,
+  new THREE.PointsMaterial({
+    color:0xffffff,
+    size:.12,
+    transparent:true,
+    opacity:.7
+  })
 ));
 
-// التفاعل والحركة
-let mx=0,my=0;
-root.addEventListener('pointermove',e=>{
- const r=root.getBoundingClientRect();
- mx=(e.clientX-r.left)/r.width-.5;
- my=(e.clientY-r.top)/r.height-.5;
+// حركة الكاميرا
+
+let mouseX=0;
+let mouseY=0;
+
+window.addEventListener('pointermove',e=>{
+  mouseX=e.clientX/innerWidth-.5;
+  mouseY=e.clientY/innerHeight-.5;
 });
 
 const clock=new THREE.Clock();
 
 function animate(){
- requestAnimationFrame(animate);
- const t=clock.getElapsedTime();
 
- portals.forEach((p,i)=>{
-  p.ring.rotation.z+=.006;
-  p.inner.rotation.z-=.009;
-  p.platform.position.y=p.baseY+Math.sin(t+i)*.05;
- });
+  requestAnimationFrame(animate);
 
- floatingIslands.forEach((o,i)=>{
-  o.position.y=o.userData.baseY+
-   Math.sin(t*.5+o.userData.phase)*.3;
-  o.rotation.y=Math.sin(t*.2+i)*.1;
- });
+  const t=clock.getElapsedTime();
 
- camera.position.x+=(mx*2-camera.position.x)*.018;
- camera.position.y+=(13-my*1.5-camera.position.y)*.018;
- camera.lookAt(0,0,-2);
+  portals.forEach((p,i)=>{
 
- renderer.render(scene,camera);
+    p.ring.rotation.z+=.005;
+    p.innerRing.rotation.z-=.007;
+
+    p.platform.position.y=
+      p.y+Math.sin(t*1.3+i)*.08;
+
+    p.beam.material.opacity=
+      .15+Math.sin(t*2+i)*.08;
+  });
+
+  islands.forEach((island,i)=>{
+
+    island.position.y=
+      island.userData.baseY+
+      Math.sin(t*.5+island.userData.phase)*.3;
+
+    island.rotation.y=Math.sin(t*.3+i)*.08;
+  });
+
+  clouds.forEach((cloud,i)=>{
+    cloud.position.x+=.002;
+    if(cloud.position.x>35)
+      cloud.position.x=-35;
+  });
+
+  waterfalls.forEach((water,i)=>{
+    water.material.opacity=
+      .35+Math.sin(t*3+i)*.12;
+  });
+
+  camera.position.x+=
+    (mouseX*2.2-camera.position.x)*.018;
+
+  camera.position.y+=
+    (15-mouseY*2-camera.position.y)*.018;
+
+  camera.lookAt(0,1,-4);
+
+  renderer.render(scene,camera);
 }
+
 animate();
 
-// تغيير أبعاد الشاشة
-window.addEventListener('resize',()=>{
- camera.aspect=root.clientWidth/root.clientHeight;
- camera.updateProjectionMatrix();
- renderer.setSize(root.clientWidth,root.clientHeight);
-});
-</script>
+// تعديل الشاشة
 
+window.addEventListener('resize',()=>{
+
+  camera.aspect=innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(innerWidth,innerHeight);
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+});
+
+</script>
 </body>
 </html>
