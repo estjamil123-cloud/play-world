@@ -4,288 +4,325 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#09091e">
-<title>PLAY WORLD - العالم كله يلعب</title>
+<meta name="theme-color" content="#080719">
+<title>PLAY WORLD | العالم كله يلعب</title>
 
 <style>
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: #09091e;
+  background: #080719;
   color: white;
+  font-family: Arial, sans-serif;
   overflow-x: hidden;
 }
 
-body::before {
-  content: "";
+/* 3D BACKGROUND */
+
+#world3d {
   position: fixed;
-  width: 350px;
-  height: 350px;
-  border-radius: 50%;
-  background: #702dff;
-  filter: blur(140px);
-  opacity: .35;
-  top: 10%;
-  right: -150px;
-  z-index: -1;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
 }
 
-body::after {
-  content: "";
-  position: fixed;
-  width: 300px;
-  height: 300px;
-  border-radius: 50%;
-  background: #007bff;
-  filter: blur(140px);
-  opacity: .25;
-  bottom: 5%;
-  left: -120px;
-  z-index: -1;
+#world3d canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+/* HEADER */
 
 header {
+  padding: 25px 15px;
   text-align: center;
-  padding: 35px 15px;
-  background: linear-gradient(135deg,#100d2b,#28145a,#101a3b);
-  border-bottom: 1px solid #8655ff;
-  box-shadow: 0 5px 30px #713cff44;
+  background: rgba(15, 10, 42, .8);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid #9255ff;
+  box-shadow: 0 5px 30px #713cff55;
 }
 
 .logo {
-  font-size: 34px;
-  font-weight: bold;
-  color: #c7a2ff;
-  text-shadow: 0 0 20px #934dff;
+  font-size: 35px;
+  font-weight: 900;
+  color: #d2adff;
+  text-shadow: 0 0 15px #9b4dff;
 }
 
 header p {
-  margin-top: 12px;
-  color: #ded4ff;
+  margin-top: 10px;
+  color: #d8c5ff;
 }
 
+/* NAVIGATION */
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 18px 10px;
+  background: rgba(12, 10, 32, .9);
+  border-bottom: 1px solid #6243a0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(15px);
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #bd8aff;
+}
+
+/* WALLET */
+
 .wallet {
-  margin: 20px;
+  margin: 20px auto;
+  max-width: 700px;
   padding: 25px;
+  background: linear-gradient(145deg,
+    rgba(57, 35, 105, .9),
+    rgba(14, 20, 53, .9));
+  border: 1px solid #9161ff;
   border-radius: 22px;
-  background: linear-gradient(145deg,#292052,#11152f);
-  border: 1px solid #8055d9;
   box-shadow: 0 10px 35px #0008;
 }
 
-.wallet strong {
-  font-size: 23px;
+.wallet h2 {
+  color: #d5b4ff;
 }
 
 .balance {
-  margin: 20px 0;
   font-size: 32px;
+  color: #c9a2ff;
   font-weight: bold;
-  color: #c5a0ff;
-  text-shadow: 0 0 15px #9b54ff;
+  margin: 20px 0;
+  text-shadow: 0 0 15px #a65cff;
 }
 
+/* BUTTONS */
+
 button {
-  border: 1px solid #b38aff;
-  border-radius: 12px;
-  padding: 13px 20px;
-  background: linear-gradient(135deg,#a35cff,#552ac7);
+  padding: 13px 22px;
+  background: linear-gradient(135deg,#a85cff,#5730c9);
   color: white;
-  font-size: 15px;
+  border: 1px solid #c29aff;
+  border-radius: 12px;
   font-weight: bold;
   cursor: pointer;
-  box-shadow: 0 5px 20px #803dff55;
   transition: .3s;
 }
 
 button:hover {
   transform: translateY(-3px);
-  box-shadow: 0 0 25px #a35cff;
+  box-shadow: 0 0 25px #a45aff;
 }
 
-nav {
-  display: flex;
-  justify-content: space-around;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 17px 8px;
-  background: #15112f;
-  border-top: 1px solid #53378b;
-  border-bottom: 1px solid #53378b;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-nav a {
-  color: #e2d3ff;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: bold;
-}
-
-nav a:hover {
-  color: #b78aff;
-}
+/* HERO */
 
 .hero {
-  margin: 22px;
-  padding: 65px 20px;
+  margin: 25px 15px;
+  padding: 90px 20px;
   text-align: center;
   border: 1px solid #9560ff;
-  border-radius: 25px;
-  background:
-    radial-gradient(circle at top,#8147d9,transparent 75%),
-    linear-gradient(135deg,#201047,#382071,#11152f);
-  box-shadow: 0 15px 45px #773cff55;
-  position: relative;
-  overflow: hidden;
+  border-radius: 28px;
+  background: linear-gradient(
+    135deg,
+    rgba(38, 17, 81, .75),
+    rgba(21, 29, 70, .65)
+  );
+  backdrop-filter: blur(5px);
+  box-shadow: 0 15px 50px #783cff44;
 }
 
 .hero h1 {
-  font-size: 32px;
-  margin-bottom: 20px;
-  text-shadow: 0 0 18px #d0a4ff;
+  font-size: clamp(27px, 5vw, 48px);
+  color: #e0c8ff;
+  text-shadow: 0 0 20px #a45cff;
+  margin-bottom: 22px;
 }
 
 .hero p {
-  font-size: 19px;
-  line-height: 1.9;
+  font-size: 18px;
+  line-height: 2;
+  color: #eee4ff;
   margin-bottom: 25px;
 }
 
+/* SECTIONS */
+
 .section {
-  padding: 25px 18px;
+  max-width: 1200px;
+  margin: 45px auto;
+  padding: 20px;
 }
 
 .section h2 {
-  color: #c7a2ff;
-  margin-bottom: 22px;
-  font-size: 24px;
+  color: #d1aaff;
+  font-size: 27px;
+  margin-bottom: 25px;
 }
+
+/* GAMES */
 
 .games {
   display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 18px;
-  perspective: 1000px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
 }
 
 .game {
+  background: linear-gradient(
+    145deg,
+    rgba(49, 33, 88, .94),
+    rgba(13, 19, 48, .95)
+  );
+  border: 1px solid #7950c8;
+  border-radius: 22px;
+  padding: 18px;
   text-align: center;
-  padding: 13px;
-  border-radius: 20px;
-  background: linear-gradient(145deg,#292052,#10152e);
-  border: 1px solid #6847a9;
-  box-shadow: 0 10px 25px #0008;
   transition: .35s;
+  box-shadow: 0 12px 30px #0008;
 }
 
 .game:hover {
-  transform: translateY(-8px) rotateX(4deg);
-  border-color: #c49aff;
-  box-shadow: 0 15px 35px #884cff66;
+  transform: translateY(-10px) scale(1.02);
+  border-color: #d0a1ff;
+  box-shadow: 0 15px 40px #844cff66;
 }
 
-.emoji {
-  font-size: 55px;
-  padding: 25px 5px;
-  border-radius: 15px;
-  background: linear-gradient(135deg,#51328c,#17264e);
-  border: 1px solid #9364ff;
-  margin-bottom: 15px;
+.game-image {
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 70px;
+  border-radius: 17px;
+  background: linear-gradient(135deg,#54328c,#152951);
+  box-shadow: inset 0 0 30px #a45cff55;
+  margin-bottom: 17px;
 }
 
 .game h3 {
   margin: 12px 0;
-  font-size: 17px;
+  color: #f0e4ff;
 }
 
 .price {
-  color: #c8a5ff;
+  color: #c7a2ff;
+  margin: 13px 0;
   font-weight: bold;
-  margin: 12px 0;
 }
 
 .game button {
   width: 100%;
-  padding: 12px 5px;
 }
+
+/* ACCOUNT */
 
 .account {
-  margin: 18px;
+  max-width: 700px;
+  margin: 35px auto;
   padding: 25px;
+  background: rgba(35, 25, 75, .9);
+  border: 1px solid #8755d5;
   border-radius: 20px;
-  background: linear-gradient(145deg,#292052,#11152f);
-  border: 1px solid #8055d9;
-}
-
-footer {
-  margin-top: 35px;
-  padding: 30px 15px;
-  text-align: center;
-  background: #100d27;
-  border-top: 2px solid #8252d9;
-  color: #d8c7ff;
   line-height: 2;
 }
 
-@keyframes glow {
-  0%,100% { box-shadow: 0 0 12px #824cff44; }
-  50% { box-shadow: 0 0 30px #824cff99; }
+.account h2 {
+  color: #d0aaff;
+  margin-bottom: 12px;
 }
 
-.hero {
-  animation: glow 4s infinite;
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 35px 15px;
+  margin-top: 50px;
+  background: rgba(12, 9, 32, .95);
+  border-top: 2px solid #8755e8;
+  color: #d7c7ff;
+  line-height: 2;
 }
 
-@media(min-width:700px) {
-  .games {
-    grid-template-columns: repeat(4,minmax(0,1fr));
+/* MOBILE */
+
+@media(max-width: 500px) {
+  .logo {
+    font-size: 28px;
+  }
+
+  nav {
+    gap: 15px;
+  }
+
+  nav a {
+    font-size: 12px;
   }
 
   .hero {
-    padding: 90px 30px;
+    padding: 60px 15px;
   }
 
-  .hero h1 {
-    font-size: 42px;
+  .games {
+    gap: 12px;
   }
 
-  .section {
-    max-width: 1200px;
-    margin: auto;
+  .game {
+    padding: 10px;
+  }
+
+  .game-image {
+    height: 110px;
+    font-size: 55px;
+  }
+
+  .wallet, .account {
+    margin: 15px;
   }
 }
 
-@media(max-width:400px) {
-  .logo { font-size: 27px; }
-  .hero h1 { font-size: 24px; }
-  .hero p { font-size: 16px; }
-  .wallet { margin: 12px; }
+@media(min-width: 750px) {
+  .games {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 </style>
 </head>
 
 <body>
 
+<div id="world3d"></div>
+
+<div class="content">
+
 <header>
   <div class="logo">🎮 PLAY WORLD</div>
   <p>العالم كله يلعب</p>
 </header>
-
-<div class="wallet" id="wallet">
-  <strong>💰 محفظتي</strong>
-  <div class="balance">DT 0.000</div>
-  <button onclick="alert('سيتم تفعيل الشحن الإلكتروني لاحقاً')">
-    ＋ شحن المحفظة
-  </button>
-</div>
 
 <nav>
   <a href="#">الرئيسية</a>
@@ -294,48 +331,65 @@ footer {
   <a href="#wallet">المحفظة</a>
 </nav>
 
-<div class="hero">
-  <h1>مرحباً بك في PLAY WORLD!</h1>
+<section class="wallet" id="wallet">
+  <h2>💎 محفظتي</h2>
+  <div class="balance">0.000 DT</div>
+  <button onclick="alert('خدمة الشحن قيد التطوير')">
+    شحن المحفظة
+  </button>
+</section>
+
+<section class="hero">
+  <h1>مرحباً بك في PLAY WORLD</h1>
   <p>
-    اكتشف عالماً من الألعاب الممتعة
-    والتحديات والمغامرات.
+    اكتشف عالماً جديداً من الألعاب والمغامرات.
+    <br>
+    العب، استمتع، واكتشف عوالم لا حدود لها.
   </p>
   <button onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">
     اكتشف الألعاب 🎮
   </button>
-</div>
+</section>
 
 <section class="section" id="games">
-  <h2>🎯 مكتبة الألعاب</h2>
+  <h2>🚀 عالم الألعاب</h2>
 
   <div class="games">
 
     <div class="game">
-      <div class="emoji">🧩</div>
-      <h3>لعبة الذكاء</h3>
+      <div class="game-image">🧩</div>
+      <h3>ألعاب الذكاء</h3>
       <p class="price">مجانية</p>
-      <button onclick="alert('سنضيف اللعبة قريباً')">العب الآن</button>
+      <button onclick="alert('ستتم إضافة الألعاب قريباً')">
+        العب الآن
+      </button>
     </div>
 
     <div class="game">
-      <div class="emoji">🏎️</div>
-      <h3>لعبة السباق</h3>
+      <div class="game-image">🏎️</div>
+      <h3>ألعاب السباق</h3>
       <p class="price">مجانية</p>
-      <button onclick="alert('سنضيف اللعبة قريباً')">العب الآن</button>
+      <button onclick="alert('ستتم إضافة الألعاب قريباً')">
+        العب الآن
+      </button>
     </div>
 
     <div class="game">
-      <div class="emoji">⚽</div>
-      <h3>لعبة الرياضة</h3>
+      <div class="game-image">⚽</div>
+      <h3>ألعاب الرياضة</h3>
       <p class="price">2.000 DT</p>
-      <button onclick="alert('سيتم تفعيل الشراء لاحقاً')">شراء اللعبة</button>
+      <button onclick="alert('خدمة الشراء قيد التطوير')">
+        اكتشف اللعبة
+      </button>
     </div>
 
     <div class="game">
-      <div class="emoji">🧙</div>
-      <h3>لعبة المغامرات</h3>
+      <div class="game-image">🌌</div>
+      <h3>ألعاب المغامرات</h3>
       <p class="price">3.000 DT</p>
-      <button onclick="alert('سيتم تفعيل الشراء لاحقاً')">شراء اللعبة</button>
+      <button onclick="alert('ستتم إضافة الألعاب قريباً')">
+        اكتشف اللعبة
+      </button>
     </div>
 
   </div>
@@ -344,14 +398,239 @@ footer {
 <section class="account" id="account">
   <h2>👤 حساب اللاعب</h2>
   <p>مرحباً بك في مجتمع PLAY WORLD.</p>
-  <p>سيتم تطوير التسجيل وحفظ النتائج في المرحلة القادمة.</p>
+  <p>نظام التسجيل وحفظ النتائج سيتم ربطه بخادم آمن في مرحلة لاحقة.</p>
 </section>
 
 <footer>
-  <h3>🎮 PLAY WORLD</h3>
+  <h2>🎮 PLAY WORLD</h2>
   <p>العالم كله يلعب</p>
   <p>© 2026 PLAY WORLD</p>
 </footer>
+
+</div>
+
+<script type="module">
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+const container = document.getElementById('world3d');
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x080719);
+scene.fog = new THREE.FogExp2(0x080719, 0.025);
+
+const camera = new THREE.PerspectiveCamera(
+  65,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  100
+);
+
+camera.position.set(0, 0, 11);
+
+const renderer = new THREE.WebGLRenderer({
+  antialias: true,
+  alpha: true
+});
+
+renderer.setPixelRatio(
+  Math.min(window.devicePixelRatio, 1.5)
+);
+
+renderer.setSize(
+  window.innerWidth,
+  window.innerHeight
+);
+
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+container.appendChild(renderer.domElement);
+
+// LIGHTS
+
+scene.add(new THREE.AmbientLight(0x9999ff, 1.3));
+
+const light1 = new THREE.PointLight(0x9933ff, 100, 50);
+light1.position.set(-5, 4, 5);
+scene.add(light1);
+
+const light2 = new THREE.PointLight(0x1688ff, 100, 50);
+light2.position.set(5, -3, 3);
+scene.add(light2);
+
+// PORTAL
+
+const portal = new THREE.Group();
+scene.add(portal);
+
+const ring = new THREE.Mesh(
+  new THREE.TorusGeometry(3.2, 0.12, 24, 120),
+  new THREE.MeshStandardMaterial({
+    color: 0x994cff,
+    emissive: 0x721aff,
+    emissiveIntensity: 3,
+    metalness: 0.7,
+    roughness: 0.2
+  })
+);
+
+portal.add(ring);
+
+const ring2 = new THREE.Mesh(
+  new THREE.TorusGeometry(2.8, 0.045, 16, 100),
+  new THREE.MeshBasicMaterial({
+    color: 0x22aaff
+  })
+);
+
+ring2.position.z = -0.2;
+portal.add(ring2);
+
+// CRYSTALS
+
+const crystals = [];
+
+for (let i = 0; i < 22; i++) {
+  const geometry = new THREE.IcosahedronGeometry(
+    0.2 + Math.random() * 0.3,
+    1
+  );
+
+  const material = new THREE.MeshStandardMaterial({
+    color: i % 2 ? 0x9a44ff : 0x188cff,
+    emissive: i % 2 ? 0x5010aa : 0x073c99,
+    emissiveIntensity: 1.5,
+    metalness: 0.7,
+    roughness: 0.2,
+    flatShading: true
+  });
+
+  const crystal = new THREE.Mesh(geometry, material);
+
+  crystal.position.set(
+    (Math.random() - 0.5) * 18,
+    (Math.random() - 0.5) * 13,
+    (Math.random() - 0.5) * 8
+  );
+
+  crystal.userData.speed = 0.3 + Math.random();
+
+  scene.add(crystal);
+  crystals.push(crystal);
+}
+
+// STARS
+
+const positions = [];
+
+for (let i = 0; i < 700; i++) {
+  positions.push(
+    (Math.random() - 0.5) * 45,
+    (Math.random() - 0.5) * 30,
+    (Math.random() - 0.5) * 25
+  );
+}
+
+const starGeometry = new THREE.BufferGeometry();
+
+starGeometry.setAttribute(
+  'position',
+  new THREE.Float32BufferAttribute(positions, 3)
+);
+
+const stars = new THREE.Points(
+  starGeometry,
+  new THREE.PointsMaterial({
+    color: 0xc8b5ff,
+    size: 0.045
+  })
+);
+
+scene.add(stars);
+
+// TOUCH AND MOUSE CONTROL
+
+let targetX = 0;
+let targetY = 0;
+let currentX = 0;
+let currentY = 0;
+
+let dragging = false;
+let lastX = 0;
+let lastY = 0;
+
+const pointerArea = document.querySelector('.hero');
+
+pointerArea.addEventListener('pointerdown', e => {
+  dragging = true;
+  lastX = e.clientX;
+  lastY = e.clientY;
+  pointerArea.setPointerCapture(e.pointerId);
+});
+
+pointerArea.addEventListener('pointermove', e => {
+  if (!dragging) return;
+
+  targetY += (e.clientX - lastX) * 0.004;
+  targetX += (e.clientY - lastY) * 0.003;
+
+  targetX = Math.max(-0.5, Math.min(0.5, targetX));
+
+  lastX = e.clientX;
+  lastY = e.clientY;
+});
+
+pointerArea.addEventListener('pointerup', () => {
+  dragging = false;
+});
+
+pointerArea.addEventListener('pointercancel', () => {
+  dragging = false;
+});
+
+// ANIMATION
+
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  const time = clock.getElapsedTime();
+
+  portal.rotation.z = Math.sin(time * 0.25) * 0.08;
+  portal.rotation.y = Math.sin(time * 0.3) * 0.12;
+
+  crystals.forEach(c => {
+    c.rotation.x += 0.005 * c.userData.speed;
+    c.rotation.y += 0.007 * c.userData.speed;
+    c.position.y += Math.sin(time * c.userData.speed) * 0.001;
+  });
+
+  stars.rotation.y = time * 0.008;
+
+  currentX += (targetX - currentX) * 0.04;
+  currentY += (targetY - currentY) * 0.04;
+
+  camera.rotation.x = currentX;
+  camera.rotation.y = currentY;
+
+  renderer.render(scene, camera);
+}
+
+animate();
+
+// RESPONSIVE
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(
+    window.innerWidth,
+    window.innerHeight
+  );
+});
+</script>
 
 </body>
 </html>
