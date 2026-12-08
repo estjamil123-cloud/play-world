@@ -1,154 +1,357 @@
 
-/* ===== PLAY WORLD PREMIUM 3D ===== */
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09091e">
+<title>PLAY WORLD - العالم كله يلعب</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 body {
-  background:
-    radial-gradient(ellipse at 50% 0%, #38216c 0%, #15102e 48%, #070817 100%);
-  color: #fff;
   font-family: Arial, sans-serif;
+  background: #09091e;
+  color: white;
   overflow-x: hidden;
 }
 
+body::before {
+  content: "";
+  position: fixed;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: #702dff;
+  filter: blur(140px);
+  opacity: .35;
+  top: 10%;
+  right: -150px;
+  z-index: -1;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: #007bff;
+  filter: blur(140px);
+  opacity: .25;
+  bottom: 5%;
+  left: -120px;
+  z-index: -1;
+}
+
 header {
-  background: linear-gradient(135deg, #09091d, #24134d, #10152f);
-  border-bottom: 2px solid #9860ff;
-  box-shadow: 0 5px 35px #813cff55;
-  padding: 30px 15px;
+  text-align: center;
+  padding: 35px 15px;
+  background: linear-gradient(135deg,#100d2b,#28145a,#101a3b);
+  border-bottom: 1px solid #8655ff;
+  box-shadow: 0 5px 30px #713cff44;
 }
 
 .logo {
-  color: #d0aaff;
-  font-size: 32px;
-  text-shadow: 0 0 10px #a65bff, 0 0 25px #773cff;
+  font-size: 34px;
+  font-weight: bold;
+  color: #c7a2ff;
+  text-shadow: 0 0 20px #934dff;
+}
+
+header p {
+  margin-top: 12px;
+  color: #ded4ff;
 }
 
 .wallet {
-  background: linear-gradient(145deg, #292052, #11152e);
-  border: 1px solid #9061ed;
-  color: white;
+  margin: 20px;
+  padding: 25px;
   border-radius: 22px;
-  box-shadow: 0 12px 35px #0008;
+  background: linear-gradient(145deg,#292052,#11152f);
+  border: 1px solid #8055d9;
+  box-shadow: 0 10px 35px #0008;
+}
+
+.wallet strong {
+  font-size: 23px;
 }
 
 .balance {
-  color: #d0a5ff;
-  text-shadow: 0 0 12px #9b54ff;
-}
-
-nav {
-  background: #100e28;
-  border-top: 1px solid #6942b2;
-  border-bottom: 1px solid #6942b2;
-}
-
-nav a {
-  color: #d7c3ff;
+  margin: 20px 0;
+  font-size: 32px;
   font-weight: bold;
+  color: #c5a0ff;
+  text-shadow: 0 0 15px #9b54ff;
+}
+
+button {
+  border: 1px solid #b38aff;
+  border-radius: 12px;
+  padding: 13px 20px;
+  background: linear-gradient(135deg,#a35cff,#552ac7);
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 20px #803dff55;
   transition: .3s;
 }
 
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px #a35cff;
+}
+
+nav {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 17px 8px;
+  background: #15112f;
+  border-top: 1px solid #53378b;
+  border-bottom: 1px solid #53378b;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav a {
+  color: #e2d3ff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
 nav a:hover {
-  color: #fff;
-  text-shadow: 0 0 12px #a56aff;
+  color: #b78aff;
 }
 
 .hero {
-  background:
-    radial-gradient(circle at top, #8150d8, transparent 75%),
-    linear-gradient(135deg, #211047, #402080, #11152e);
-  border: 1px solid #a879ff;
+  margin: 22px;
+  padding: 65px 20px;
+  text-align: center;
+  border: 1px solid #9560ff;
   border-radius: 25px;
-  box-shadow: 0 15px 45px #793cff66;
-  padding: 45px 20px;
+  background:
+    radial-gradient(circle at top,#8147d9,transparent 75%),
+    linear-gradient(135deg,#201047,#382071,#11152f);
+  box-shadow: 0 15px 45px #773cff55;
   position: relative;
   overflow: hidden;
 }
 
 .hero h1 {
-  text-shadow: 0 0 15px #d2aaff;
+  font-size: 32px;
+  margin-bottom: 20px;
+  text-shadow: 0 0 18px #d0a4ff;
+}
+
+.hero p {
+  font-size: 19px;
+  line-height: 1.9;
+  margin-bottom: 25px;
+}
+
+.section {
+  padding: 25px 18px;
 }
 
 .section h2 {
-  color: #d0aaff;
-  text-shadow: 0 0 12px #804bff;
+  color: #c7a2ff;
+  margin-bottom: 22px;
+  font-size: 24px;
 }
 
 .games {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px;
   perspective: 1000px;
-  gap: 16px;
 }
 
 .game {
-  background: linear-gradient(145deg, #302052, #11152d);
-  color: white;
-  border: 1px solid #7852bd;
+  text-align: center;
+  padding: 13px;
   border-radius: 20px;
-  overflow: hidden;
+  background: linear-gradient(145deg,#292052,#10152e);
+  border: 1px solid #6847a9;
   box-shadow: 0 10px 25px #0008;
-  transition: transform .35s, box-shadow .35s;
+  transition: .35s;
 }
 
 .game:hover {
-  transform: translateY(-8px) rotateX(3deg);
-  box-shadow: 0 18px 35px #884cff77;
+  transform: translateY(-8px) rotateX(4deg);
   border-color: #c49aff;
+  box-shadow: 0 15px 35px #884cff66;
 }
 
 .emoji {
-  background: linear-gradient(135deg, #6334aa, #17234f);
-  border: 1px solid #a477ff;
-  box-shadow: inset 0 0 20px #a45aff55;
   font-size: 55px;
-  padding: 25px;
+  padding: 25px 5px;
+  border-radius: 15px;
+  background: linear-gradient(135deg,#51328c,#17264e);
+  border: 1px solid #9364ff;
+  margin-bottom: 15px;
 }
 
 .game h3 {
-  color: #f0e5ff;
+  margin: 12px 0;
+  font-size: 17px;
 }
 
 .price {
-  color: #c9a2ff;
-}
-
-button {
-  background: linear-gradient(135deg, #a85cff, #5731c9);
-  color: white;
-  border: 1px solid #c09aff;
-  border-radius: 12px;
-  box-shadow: 0 5px 18px #874cff66;
+  color: #c8a5ff;
   font-weight: bold;
-  transition: .3s;
+  margin: 12px 0;
 }
 
-button:hover {
-  transform: scale(1.04);
-  box-shadow: 0 0 25px #a56aff;
+.game button {
+  width: 100%;
+  padding: 12px 5px;
+}
+
+.account {
+  margin: 18px;
+  padding: 25px;
+  border-radius: 20px;
+  background: linear-gradient(145deg,#292052,#11152f);
+  border: 1px solid #8055d9;
 }
 
 footer {
-  background: linear-gradient(135deg, #100b28, #28164d);
-  border-top: 2px solid #9360ed;
-  color: white;
+  margin-top: 35px;
+  padding: 30px 15px;
+  text-align: center;
+  background: #100d27;
+  border-top: 2px solid #8252d9;
+  color: #d8c7ff;
+  line-height: 2;
 }
 
-@media(max-width:480px) {
+@keyframes glow {
+  0%,100% { box-shadow: 0 0 12px #824cff44; }
+  50% { box-shadow: 0 0 30px #824cff99; }
+}
+
+.hero {
+  animation: glow 4s infinite;
+}
+
+@media(min-width:700px) {
   .games {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4,minmax(0,1fr));
   }
 
-  .logo {
-    font-size: 26px;
+  .hero {
+    padding: 90px 30px;
   }
 
   .hero h1 {
-    font-size: 23px;
+    font-size: 42px;
   }
 
-  .game {
-    padding: 9px;
-  }
-
-  .emoji {
-    font-size: 43px;
+  .section {
+    max-width: 1200px;
+    margin: auto;
   }
 }
+
+@media(max-width:400px) {
+  .logo { font-size: 27px; }
+  .hero h1 { font-size: 24px; }
+  .hero p { font-size: 16px; }
+  .wallet { margin: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🎮 PLAY WORLD</div>
+  <p>العالم كله يلعب</p>
+</header>
+
+<div class="wallet" id="wallet">
+  <strong>💰 محفظتي</strong>
+  <div class="balance">DT 0.000</div>
+  <button onclick="alert('سيتم تفعيل الشحن الإلكتروني لاحقاً')">
+    ＋ شحن المحفظة
+  </button>
+</div>
+
+<nav>
+  <a href="#">الرئيسية</a>
+  <a href="#games">الألعاب</a>
+  <a href="#account">حسابي</a>
+  <a href="#wallet">المحفظة</a>
+</nav>
+
+<div class="hero">
+  <h1>مرحباً بك في PLAY WORLD!</h1>
+  <p>
+    اكتشف عالماً من الألعاب الممتعة
+    والتحديات والمغامرات.
+  </p>
+  <button onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">
+    اكتشف الألعاب 🎮
+  </button>
+</div>
+
+<section class="section" id="games">
+  <h2>🎯 مكتبة الألعاب</h2>
+
+  <div class="games">
+
+    <div class="game">
+      <div class="emoji">🧩</div>
+      <h3>لعبة الذكاء</h3>
+      <p class="price">مجانية</p>
+      <button onclick="alert('سنضيف اللعبة قريباً')">العب الآن</button>
+    </div>
+
+    <div class="game">
+      <div class="emoji">🏎️</div>
+      <h3>لعبة السباق</h3>
+      <p class="price">مجانية</p>
+      <button onclick="alert('سنضيف اللعبة قريباً')">العب الآن</button>
+    </div>
+
+    <div class="game">
+      <div class="emoji">⚽</div>
+      <h3>لعبة الرياضة</h3>
+      <p class="price">2.000 DT</p>
+      <button onclick="alert('سيتم تفعيل الشراء لاحقاً')">شراء اللعبة</button>
+    </div>
+
+    <div class="game">
+      <div class="emoji">🧙</div>
+      <h3>لعبة المغامرات</h3>
+      <p class="price">3.000 DT</p>
+      <button onclick="alert('سيتم تفعيل الشراء لاحقاً')">شراء اللعبة</button>
+    </div>
+
+  </div>
+</section>
+
+<section class="account" id="account">
+  <h2>👤 حساب اللاعب</h2>
+  <p>مرحباً بك في مجتمع PLAY WORLD.</p>
+  <p>سيتم تطوير التسجيل وحفظ النتائج في المرحلة القادمة.</p>
+</section>
+
+<footer>
+  <h3>🎮 PLAY WORLD</h3>
+  <p>العالم كله يلعب</p>
+  <p>© 2026 PLAY WORLD</p>
+</footer>
+
+</body>
+</html>
