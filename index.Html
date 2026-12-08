@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17112e">
+<title>PLAY WORLD - العالم كله يلعب</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f5f1ff;
+  color: #24183e;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #17112e;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  color: #b99aff;
+}
+
+header p {
+  color: #ddd;
+}
+
+.wallet {
+  margin: 18px;
+  padding: 20px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 3px 15px #ddd;
+}
+
+.balance {
+  font-size: 27px;
+  font-weight: bold;
+  margin: 15px 0;
+  color: #8050df;
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 13px 18px;
+  background: #8050df;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+nav {
+  display: flex;
+  justify-content: space-around;
+  background: white;
+  padding: 16px 5px;
+  gap: 5px;
+}
+
+nav a {
+  color: #6842a5;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.hero {
+  margin: 18px;
+  padding: 28px 20px;
+  background: linear-gradient(135deg,#4d2c91,#a47aff);
+  border-radius: 20px;
+  color: white;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 27px;
+}
+
+.section {
+  padding: 18px;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 13px;
+}
+
+.game {
+  background: white;
+  border-radius: 16px;
+  padding: 12px;
+  text-align: center;
+  box-shadow: 0 3px 12px #e4dcf3;
+}
+
+.emoji {
+  font-size: 48px;
+  background: #eee6ff;
+  padding: 18px;
+  border-radius: 12px;
+}
+
+.game h3 {
+  font-size: 16px;
+}
+
+.price {
+  color: #8050df;
+  font-weight: bold;
+}
+
+.game button {
+  width: 100%;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #17112e;
+  color: white;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>خاطر
+
+<header>
+  <div class="logo">🎮 PLAY WORLD</div>
+  <p>العالم كله يلعب</p>
+</header>
+
+<div class="wallet">
+  <strong>💰 محفظتي</strong>
+  <div class="balance">0.000 DT</div>
+  <button onclick="alert('سيتم تفعيل الدفع الإلكتروني لاحقاً')">
+    ＋ شحن المحفظة
+  </button>
+</div>
+
+<nav>
+  <a href="#">الرئيسية</a>
+  <a href="#games">الألعاب</a>
+  <a href="#account">حسابي</a>
+  <a href="#wallet">المحفظة</a>
+</nav>
+
+<div class="hero">
+  <h1>مرحباً بك في PLAY WORLD!</h1>
+  <p>اكتشف ألعاباً جديدة واستمتع بعالم من الترفيه والتحديات.</p>
+  <button onclick="document.getElementById('games').scrollIntoView()">
+    اكتشف الألعاب
+  </button>
+</div>
+
+<section class="section" id="games">
+  <h2>🎯 مكتبة الألعاب</h2>
+
+  <div class="games">
+
+    <div class="game">
+      <div class="emoji">🧩</div>
+      <h3>لعبة الذكاء</h3>
+      <p class="price">مجانية</p>
+      <button onclick="alert('سنضيف اللعبة قريباً')">
+        العب الآن
+      </button>
+    </div>
+
+    <div class="game">
+      <div class="emoji">🏎️</div>
+      <h3>لعبة السباق</h3>
+      <p class="price">مجانية</p>
+      <button onclick="alert('سنضيف اللعبة قريباً')">
+        العب الآن
+      </button>
+    </div>
+
+    <div class="game">
+      <div class="emoji">⚽</div>
+      <h3>لعبة الرياضة</h3>
+      <p class="price">2.000 DT</p>
+      <button onclick="alert('سيتم تفعيل الشراء بعد إعداد نظام الدفع')">
+        شراء اللعبة
+      </button>
+    </div>
+
+    <div class="game">
+      <div class="emoji">🧙</div>
+      <h3>لعبة المغامرات</h3>
+      <p class="price">3.000 DT</p>
+      <button onclick="alert('سيتم تفعيل الشراء بعد إعداد نظام الدفع')">
+        شراء اللعبة
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="account">
+  <h2>👤 حساب اللاعب</h2>
+  <p>قريباً: تسجيل حساب جديد والدخول وحفظ نتائج الألعاب.</p>
+</section>
+
+<footer>
+  <h3>PLAY WORLD 🎮</h3>
+  <p>العالم كله يلعب</p>
+  <p>© 2026 PLAY WORLD</p>
+</footer>
+
+</body>
+</html>
